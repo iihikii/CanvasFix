@@ -5,10 +5,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: List schemes
+        run: xcodebuild -project CanvasApp/CanvasFix.xcodeproj -list
       - name: Build
         run: |
-          xcodebuild -project CanvasApp/*.xcodeproj \
-            -scheme CanvasApp \
+          xcodebuild -project CanvasApp/CanvasFix.xcodeproj \
+            -scheme CanvasFix \
             -configuration Release \
             -sdk iphoneos \
             CODE_SIGNING_ALLOWED=NO \
