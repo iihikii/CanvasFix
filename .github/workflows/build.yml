@@ -1,0 +1,24 @@
+name: Build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          xcodebuild -project CanvasApp/*.xcodeproj \
+            -scheme CanvasApp \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath build
+      - name: Package unsigned ipa
+        run: |
+          mkdir Payload
+          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -r CanvasFix.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CanvasFix-unsigned
+          path: CanvasFix.ipa
